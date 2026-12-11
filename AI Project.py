@@ -355,7 +355,9 @@ def main():
                     elif event.key == pygame.K_RIGHT:
                         game.move(1, 0)
                     elif event.key == pygame.K_DOWN:
-                        game.move(0, 1)
+                        if game.move(0, 1):
+                            game.score += 1
+                            fall_time = 0
                     elif event.key == pygame.K_UP:
                         game.rotate_piece()
                     elif event.key == pygame.K_SPACE:
