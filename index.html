@@ -93,7 +93,8 @@
         ↓: Soft Drop (+1)<br />
         Space: Hard Drop<br />
         C / Shift: Hold<br />
-        P: Pause | R: Restart
+        P: Pause | R: Restart<br />
+        M: Toggle 2x Speed
       </div>
     </div>
   </div>
@@ -168,6 +169,7 @@
         this.score = 0;
         this.lines = 0;
         this.level = 1;
+        this.turbo = false;
         this.paused = false;
         this.gameOver = false;
         this.updateUI();
@@ -297,7 +299,8 @@
       }
 
       getFallSpeed() {
-        return Math.max(100, 500 - (this.level - 1) * 40);
+        const baseSpeed = Math.max(100, 500 - (this.level - 1) * 40);
+        return this.turbo ? Math.max(50, Math.floor(baseSpeed / 2)) : baseSpeed;
       }
 
       updateUI() {
@@ -466,6 +469,9 @@
         fallTime = 0;
       } else if (e.key === "c" || e.key === "C" || e.key === "Shift") {
         game.holdPiece();
+      } else if (e.key === "m" || e.key === "M") {
+        game.turbo = !game.turbo;
+        return;
       }
     });
 
